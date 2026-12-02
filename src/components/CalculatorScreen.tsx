@@ -2,7 +2,8 @@
 
 import type {
   CalculatorKey,
-  CalculatorScreenProps
+  CalculatorScreenProps,
+  Operator,
 } from '../types/calculator.types';
 
 const KEYS: CalculatorKey[] = [
@@ -12,6 +13,16 @@ const KEYS: CalculatorKey[] = [
   '1', '2', '3', '+',
   '0', '.', '=',
 ];
+
+const OPERATOR_LABELS: Record<Operator, string> = {
+  '+': 'Сложение',
+  '-': 'Вычитание',
+  '×': 'Умножение',
+  '÷': 'Деление',
+};
+
+const isOperator = (key: CalculatorKey): key is Operator =>
+  key === '+' || key === '-' || key === '×' || key === '÷';
 
 const getKeyClassName = (key: CalculatorKey): string => {
   const classes = ['key'];
@@ -64,6 +75,7 @@ const CalculatorScreen = ({
             key={key}
             className={getKeyClassName(key)}
             onClick={() => onPress(key)}
+            aria-label={isOperator(key) ? OPERATOR_LABELS[key] : undefined}
           >
             {key}
           </button>
